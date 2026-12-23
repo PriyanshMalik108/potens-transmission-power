@@ -234,7 +234,7 @@ idx=[[h+'.html',t,d] for h,(t,d,_) in PAGES.items() if h not in('404','sitemap')
 (OUT/'assets/pages.js').write_text('const PAGES='+json.dumps(idx,ensure_ascii=False)+';')
 ver=hashlib.md5(b''.join((OUT/'assets'/f).read_bytes() for f in('site.css','site.js','tower.js','eco.js','pages.js'))).hexdigest()[:8]
 for h,(t,d,b) in PAGES.items():
-    three='<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>' if h in('index','tower-studio','ecosystem','how-we-build') else ''
+    three=f'<script type="importmap">{{"imports":{{"three":"./assets/three.module.min.js","./assets/eco.js":"./assets/eco.js?v={ver}","./assets/tower.js":"./assets/tower.js?v={ver}"}}}}</script>' if h in('index','tower-studio','ecosystem','how-we-build') else ''
     title=t if h=='index' else f'{t} | Potens'
     (OUT/f'{h}.html').write_text(f'''<!DOCTYPE html>
 <html lang="{"hi" if h=="hi" else "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="claude:search" content="{SEARCH}">
