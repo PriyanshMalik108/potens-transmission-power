@@ -37,7 +37,7 @@ export function mount(canvas,{sim=false}={}){
     #include <colorspace_fragment>
     }`}));S.add(sky);
   const hemi=new T.HemisphereLight('#dff1ff','#5d7a4a',1),sun=new T.DirectionalLight('#fff',3);sun.castShadow=true;
-  const sc=sun.shadow.camera;sc.left=-125;sc.right=125;sc.top=110;sc.bottom=-110;sc.near=20;sc.far=460;sun.shadow.mapSize.setScalar(small?1536:3072);sun.shadow.bias=-.0004;sun.shadow.normalBias=.35;S.add(hemi,sun,sun.target);
+  const sc=sun.shadow.camera;sc.left=-125;sc.right=125;sc.top=110;sc.bottom=-110;sc.near=20;sc.far=460;sun.shadow.mapSize.setScalar(small?1024:2048);sun.shadow.autoUpdate=false;sun.shadow.bias=-.0004;sun.shadow.normalBias=.35;S.add(hemi,sun,sun.target);
   const W=new T.Group();S.add(W);
   const grain=m=>{m.onBeforeCompile=s=>{s.vertexShader='varying vec3 gp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ngp=position;');s.fragmentShader='varying vec3 gp;float gh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat q=gn(gp.xz*.9)*.4+gn(gp.xz*3.7)*.35+gn(gp.xz*11.)*.25;diffuseColor.rgb*=.62+q*.78;')};return m};
   // ground: polar grid so the edge is a clean circle
@@ -73,12 +73,12 @@ export function mount(canvas,{sim=false}={}){
   const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),P=V(0,0,0),K=V(1,1,1),X=V(1,0,0),Y=V(0,1,0),Z=V(0,0,1);
   const line=[[22,-16],[37,-3],[47,14],[50,27]],west=[[-26,24],[-9,14],[14,6],[36,-1]];
   const segD=(x,z,L)=>{let d=1e9;for(let i=0;i<L.length-1;i++){const[a,b]=L[i],[c,e]=L[i+1],vx=c-a,vz=e-b,t=sat(((x-a)*vx+(z-b)*vz)/(vx*vx+vz*vz));d=Math.min(d,Math.hypot(x-a-vx*t,z-b-vz*t))}return d};
-  {const pine=[],leaf=[],want=small?2400:7200;let k=0;while(pine.length+leaf.length<want&&k++<140000){const a=rnd()*6.283,r=Math.sqrt(rnd())*(RAD-3),x=Math.cos(a)*r,z=Math.sin(a)*r,y=height(x,z);if(y<WATER+.9||y>31||(z<DAMZ&&y<LAKE+.7)||Math.abs(x-riverX(z))<4)continue;if(FLAT.some(f=>Math.hypot(x-f.x,z-f.z)<f.r*.86))continue;if(segD(x,z,line)<4.5||segD(x,z,west)<4.5)continue;const den=fbm(x*.05+11,z*.05+2);if(den<.43-(z<-15?.13:0)&&rnd()>.05)continue;(z<-22||y>9?pine:leaf).push([x,y,z,.42+rnd()*.46])}
+  {const pine=[],leaf=[],want=small?2000:5600;let k=0;while(pine.length+leaf.length<want&&k++<140000){const a=rnd()*6.283,r=Math.sqrt(rnd())*(RAD-3),x=Math.cos(a)*r,z=Math.sin(a)*r,y=height(x,z);if(y<WATER+.9||y>31||(z<DAMZ&&y<LAKE+.7)||Math.abs(x-riverX(z))<4)continue;if(FLAT.some(f=>Math.hypot(x-f.x,z-f.z)<f.r*.86))continue;if(segD(x,z,line)<4.5||segD(x,z,west)<4.5)continue;const den=fbm(x*.05+11,z*.05+2);if(den<.43-(z<-15?.13:0)&&rnd()>.05)continue;(z<-22||y>9?pine:leaf).push([x,y,z,.42+rnd()*.46])}
    for(let i=0;i<(small?60:130);i++){const a=rnd()*6.283,r=rnd()*25,x=54+Math.cos(a)*r,z=44+Math.sin(a)*r;if((Math.round(x/5.2)*5.2-x)**2>2.6)leaf.push([x,height(x,z),z,.45+rnd()*.25])}
    const mk=(L,g,m,cols,sy)=>{const o=new T.InstancedMesh(g,m,L.length);o.castShadow=true;o.receiveShadow=true;L.forEach(([x,y,z,s],i)=>{E.set(0,rnd()*6.28,0);o.setMatrixAt(i,M.compose(P.set(x,y-.15,z),Q.setFromEuler(E),K.set(s,s*(sy+rnd()*.4),s)))});paint(o,L.map(()=>cols[Math.floor(rnd()*cols.length)]));o.frustumCulled=false;W.add(o)};
    const merge=gs=>{const p=[],n=[];gs.forEach(g=>{g=g.index?g.toNonIndexed():g;p.push(...g.attributes.position.array);n.push(...g.attributes.normal.array)});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));return g};
    const cone=(r,h,y)=>{const g=new T.ConeGeometry(r,h,9,1);g.translate(0,y,0);return g};
-   const blob=(r,x,y,z,s)=>{const g=new T.IcosahedronGeometry(r,small?1:2),a=g.attributes.position;for(let i=0;i<a.count;i++){const v=P.fromBufferAttribute(a,i),k=1+(n2(v.x*3.2+s*7+20,v.y*3.2+v.z*2.3+s+20)-.5)*.75;a.setXYZ(i,v.x*k,v.y*k*.85,v.z*k)}for(let i=0;i<a.count;i++){P.fromBufferAttribute(a,i).normalize();g.attributes.normal.setXYZ(i,P.x,P.y*.9+.15,P.z)}g.translate(x,y,z);return g};
+   const blob=(r,x,y,z,s)=>{const g=new T.IcosahedronGeometry(r,1),a=g.attributes.position;for(let i=0;i<a.count;i++){const v=P.fromBufferAttribute(a,i),k=1+(n2(v.x*3.2+s*7+20,v.y*3.2+v.z*2.3+s+20)-.5)*.75;a.setXYZ(i,v.x*k,v.y*k*.85,v.z*k)}for(let i=0;i<a.count;i++){P.fromBufferAttribute(a,i).normalize();g.attributes.normal.setXYZ(i,P.x,P.y*.9+.15,P.z)}g.translate(x,y,z);return g};
    mk(pine,merge([cone(1.15,1.5,1.1),cone(1,1.5,1.8),cone(.8,1.4,2.5),cone(.58,1.3,3.2),cone(.34,1.2,3.9)]),sway(new T.MeshStandardMaterial({roughness:1}),.018),['#35583a','#41663c','#2b4c37','#4d6f42'],1);
    mk(leaf,merge([blob(1.15,0,1.35,0,1),blob(.85,.75,.95,.2,2),blob(.8,-.6,1.05,-.45,3),blob(.6,.1,2,.25,4)]),sway(new T.MeshStandardMaterial({roughness:1}),.03),['#5a8236','#6f963e','#4a7331','#7fa348','#426a30','#648c3a'],.95)}
   // solar trackers
@@ -130,11 +130,12 @@ export function mount(canvas,{sim=false}={}){
   const F=[[V(-30,30,170),V(0,4,0),5.6],[V(-74,16,66),V(-50,1,18),8.4],[V(-116,30,44),V(-74,17,-10),10.6],[V(18,14,12),V(4,3,-46),12.6],[V(62,15,22),V(41,3,-5),14.6],[V(2,19,50),V(38,7,0),17],[V(98,24,92),V(52,6,42),19.6],[V(40,62,196),V(0,-6,0),20.6]];
   const eye=new T.CatmullRomCurve3(F.map(f=>f[0]),false,'centripetal'),look=new T.CatmullRomCurve3(F.map(f=>f[1]),false,'centripetal');
   let Wd=0,Hd=0,last=0,cp=0;const N=F.length-1;
-  function size(){const r=canvas.parentElement.getBoundingClientRect();if(!r.width||(r.width===Wd&&r.height===Hd))return;Wd=r.width;Hd=r.height;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.4:1.6));R.setSize(Wd,Hd,false);cam.aspect=Wd/Hd;cam.updateProjectionMatrix()}
+  function size(){const r=canvas.parentElement.getBoundingClientRect();if(!r.width||(r.width===Wd&&r.height===Hd))return;Wd=r.width;Hd=r.height;R.setPixelRatio(q);R.setSize(Wd,Hd,false);cam.aspect=Wd/Hd;cam.updateProjectionMatrix()}
   // ease into each stop so captions line up with a held view
   const hold=p=>{const x=p*N,i=Math.min(N-1,Math.floor(x)),f=x-i;return(i+sm(.18,.82,f))/N};
-  let lh=-1,lc=-1;
-  function frame(ms){size();const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;U.t.value=t;U.wind.value=st.wind;
+  // quality follows the device: watch real frame times and step the resolution down or up
+  const top=Math.min(devicePixelRatio||1,small?1.4:1.6);let q=top,ft=0,fn=0,sf=0,lh=-1,lc=-1;
+  function frame(ms){size();const t=ms/1000,raw=t-last,dt=Math.min(.05,Math.max(0,raw));last=t;if(raw>0&&raw<.25){ft+=raw;if(++fn===30){const a=ft/30;ft=fn=0;const n=a>.021?Math.max(.8,q-.2):a<.0172&&q<top-.01&&!frame.low?Math.min(top,q+.1):q;if(n<q)frame.low=true;if(n!==q){q=n;R.setPixelRatio(q);R.setSize(Wd,Hd,false)}}}if(sf++%4===0)sun.shadow.needsUpdate=true;U.t.value=t;U.wind.value=st.wind;
     if(!sim){cp+=(hold(st.p)-cp)*(1-Math.exp(-dt*7||-1));const x=cp*N,i=Math.min(N-1,Math.floor(x));st.hour=mix(F[i][2],F[i+1][2],x-i)}
     if(Math.abs(st.hour-lh)>.004||st.cloud!==lc){light();lh=st.hour;lc=st.cloud}
     TB.forEach(b=>{b.r.rotation.z-=dt*(.15+st.wind*3.1)});clouds.forEach(c=>{c.position.x+=dt*c.userData.v*(1+st.wind*5);if(c.position.x>170)c.position.x=-170});falls.forEach((f,i)=>f.visible=st.water===undefined||st.water>i*.33);
