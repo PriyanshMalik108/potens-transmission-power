@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {RoomEnvironment} from './RoomEnvironment.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z), lerp=(a,b,t)=>a+(b-a)*t, sat=x=>Math.min(1,Math.max(0,x)), ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
-const ORANGE=new T.Color('#dd3803'), NIGHT=new T.Color('#1d0905');
+const ORANGE=new T.Color('#cfe6df'), NIGHT=new T.Color('#07291e');
 
 // A design is a list of steel members plus insulator strings and conductor points.
 function design(){
@@ -22,7 +22,7 @@ function design(){
   const sq=(y,h,cx=0,hz=h)=>[V(cx-h,y,-hz),V(cx+h,y,-hz),V(cx+h,y,hz),V(cx-h,y,hz)];
   return{m,strings,wires,tubes,feet,bar,box,sq};
 }
-const DESIGNS={
+export const DESIGNS={
   double(tension){
     const d=design(),{box,sq}=d;const top=50,w=.95;
     box(sq(.6,5.2),sq(27,1.5),6,.34,.17,.78);box(sq(27,1.5),sq(top-3,w),9,.26,.12,.95);box(sq(top-3,w),sq(top+1.5,.12),2,.2,.1);
@@ -52,7 +52,7 @@ const DESIGNS={
     d.wires.push({p:V(0,top,0),gap:0,earth:true});d.feet=[V(0,0,0)];d.h=43;return d}
 };
 // aviation bands: top third of the tower alternates orange and white
-const paint=(y,h,on)=>{if(!on||y<h*.5)return new T.Color('#c3c9c8');return Math.floor((y-h*.5)/(h*.5)*5)%2?new T.Color('#f6f4f0'):new T.Color('#7a1803')};
+const paint=(y,h,on)=>{if(!on||y<h*.5)return new T.Color('#b4bdbb');return Math.floor((y-h*.5)/(h*.5)*5)%2?new T.Color('#f6f4f0'):new T.Color('#d8420c')};
 
 export function mount(canvas,{type='double',studio=false}={}){
   let R;try{R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){return null}
@@ -63,10 +63,10 @@ export function mount(canvas,{type='double',studio=false}={}){
   const sun=new T.DirectionalLight('#fff3e2',3.2);sun.position.set(-60,90,55);sun.castShadow=true;
   Object.assign(sun.shadow.camera,{left:-60,right:60,top:70,bottom:-50,near:10,far:260});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;S.add(sun);
   const groundM=new T.MeshBasicMaterial({color:bg,toneMapped:false}),ground=new T.Mesh(new T.PlaneGeometry(1600,1600),groundM);ground.rotation.x=-Math.PI/2;ground.position.y=-.02;S.add(ground);
-  const sh=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({color:'#3a0d02',opacity:.42}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;S.add(sh);
+  const sh=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({color:'#0b3a28',opacity:.42}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;S.add(sh);
   const steel=new T.MeshStandardMaterial({metalness:.55,roughness:.42}),conc=new T.MeshStandardMaterial({color:'#d8d2c8',roughness:.95}),
     glass=new T.MeshPhysicalMaterial({color:'#8fd9c4',roughness:.08,metalness:0,clearcoat:1,emissive:'#1d5d50',emissiveIntensity:.35}),
-    wireM=new T.MeshStandardMaterial({color:'#f3efe9',metalness:.5,roughness:.4,emissive:'#ff8a3c',emissiveIntensity:0}),
+    wireM=new T.MeshStandardMaterial({color:'#5c6b66',metalness:.5,roughness:.4,emissive:'#ff8a3c',emissiveIntensity:0}),
     pulseM=new T.MeshBasicMaterial({color:'#fff1d6',toneMapped:false}),ballM=new T.MeshStandardMaterial({color:'#ffffff',roughness:.4});
   const L=new T.Shape([[0,0],[1,0],[1,.16],[.16,.16],[.16,1],[0,1]].map(p=>new T.Vector2(p[0]-.3,p[1]-.3))),lg=new T.ExtrudeGeometry(L,{depth:1,bevelEnabled:false});
   const disc=new T.LatheGeometry([[0,.09],[.07,.09],[.09,.03],[.27,-.02],[.25,-.06],[.08,-.03],[0,-.09]].map(p=>new T.Vector2(...p)),14);
@@ -88,7 +88,7 @@ export function mount(canvas,{type='double',studio=false}={}){
       [-1,1].forEach(z=>{const f=t=>{const s=w.gap+t*(SP-w.gap);return V(w.p.x,w.p.y-(w.earth?sag*.8:sag)*4*(t*(1-t)),z*s)};
         off.forEach((o,oi)=>{const c=new T.CatmullRomCurve3([...Array(25)].map((_,i)=>f(i/24).add(V(o[0],o[1],0)))),g=new T.TubeGeometry(c,48,w.earth?.045:.065,5),me=new T.Mesh(g,wireM);me.frustumCulled=false;G.add(me);
           const it={me,n:g.index.count};if(!oi&&!w.earth){const pu=new T.Mesh(new T.SphereGeometry(.34,10,8),pulseM);pu.visible=false;G.add(pu);it.pu=pu;it.f=f;it.z=z;it.ph=Math.abs(w.p.x*.13+w.p.y*.07)%1}parts.wires.push(it)});
-        if(w.earth)[.2,.36,.52].forEach((u,i)=>{const b=new T.Mesh(new T.SphereGeometry(.55,18,12),i%2?new T.MeshStandardMaterial({color:'#7a1803',roughness:.4}):ballM);b.position.copy(f(u));b.userData.u=u;G.add(b);(parts.balls??=[]).push(b)})});
+        if(w.earth)[.2,.36,.52].forEach((u,i)=>{const b=new T.Mesh(new T.SphereGeometry(.55,18,12),i%2?new T.MeshStandardMaterial({color:'#d8420c',roughness:.4}):ballM);b.position.copy(f(u));b.userData.u=u;G.add(b);(parts.balls??=[]).push(b)})});
       if(w.jump){const c=new T.CatmullRomCurve3([V(w.p.x,w.p.y,-4),V(w.p.x,w.p.y-2.2,-2),V(w.p.x,w.p.y-2.9,0),V(w.p.x,w.p.y-2.2,2),V(w.p.x,w.p.y,4)]),g=new T.TubeGeometry(c,24,.065,5),me=new T.Mesh(g,wireM);G.add(me);parts.wires.push({me,n:g.index.count})}});
     // neighbours down the line
     [-1,1].forEach(z=>{const far=new T.InstancedMesh(lg,steel,Math.max(1,n));order.forEach((b,i)=>{sc.set(b.w,b.w,b.len);far.setMatrixAt(i,M.compose(b.a,b.q,sc));far.setColorAt(i,paint((b.a.y+b.b.y)/2,D.h,true))});far.position.z=z*190;far.count=n;far.frustumCulled=false;G.add(far);(parts.far??=[]).push(far);parts.tubes.slice(0,parts.tubes.length).forEach(u=>{const o=u.o.clone();o.position.z+=z*190;G.add(o);parts.far.push(o)})});
