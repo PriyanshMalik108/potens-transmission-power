@@ -50,7 +50,7 @@ for w in WHO:
 # global
 DOTS=json.load(open(HERE/'dots.json'))
 CJ=json.dumps([{k:c[k] for k in('k','n','tz','ex','o','lo','la')} for c in CITY],ensure_ascii=False)
-gmap=f'<div class="gm"><canvas id="gmap" role="img" aria-label="World map showing day and night now, with seven cities marked"></canvas><div id="gpins"></div></div><div class="gt" id="gt"></div><p class="note">Regular trading hours, Monday to Friday. Exchange holidays and special sessions aren’t included.</p>'
+gmap=f'<div class="gm"><canvas id="gmap" role="img" aria-label="World map showing day and night now, with seven cities marked"></canvas><div id="gpins"></div></div><div class="gt" id="gt"></div><p class="note">Regular trading hours, Monday to Friday. Main fixed holidays and short days are included; festival closures and special sessions aren’t.</p>'
 cityjs=f'<script id="cities" type="application/json">{CJ}</script>'
 page('global','Global view','Seven financial cities, their local time and whether their markets are open.',top('Seven cities, one long day','Potens works from New Delhi. We follow seven cities closely, because what happens in them reaches Indian companies within hours.','n-midtown','A dense city skyline at night','Global view')
 +'<section class="band ink"><div class="w">'+hd('Where it is day, and what is open','The map moves with the sun. Choose a city for its page.')+gmap+cityjs+'</div></section>'

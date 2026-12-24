@@ -11,3 +11,22 @@
 .nb{white-space:nowrap}
 @media(min-width:760px) and (max-height:760px){.reel h1.tg.tg{font-size:clamp(2.1rem,7.2vh,3.4rem)}}
 @media(min-width:1100px){.pp2 figure{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(22px,2vw,34px);align-items:start}.pp2 figcaption{padding:4px 0 0}.pp2 h3{font-size:clamp(26px,2.1vw,32px)}}
+/* opening: mark, then the name below it */
+.intro{background:#0d0a07;animation:io .5s 2.4s var(--ease) forwards}.intro.go{animation:io .35s linear forwards}.intro svg{width:min(400px,72vw,96svh);height:auto}.intro path{fill:#e3b24a}.intro .cp{fill:#fff}
+.intro .nm{clip-path:inset(-4% 50%);animation:nmi .75s .72s var(--ease) forwards}.intro .cp{clip-path:inset(-20% 50%);animation:nmi .7s 1.02s var(--ease) forwards}@keyframes nmi{to{clip-path:inset(-20% -2%)}}
+.intro .ru{transform:scaleX(0);transform-box:fill-box;transform-origin:100% 50%;animation:rui .5s 1.2s var(--ease) forwards}.intro .r2{transform-origin:0 50%}@keyframes rui{to{transform:none}}
+/* night reel tabs: every bar sits on one line; on narrow screens only the film that is playing is named */
+.chs{align-items:start}.chs span{white-space:nowrap}
+@media(max-width:1180px){.chs{position:relative;padding-bottom:26px;gap:clamp(7px,1.4vw,14px)}.chs button{min-height:40px;padding-top:12px;margin-top:-12px}.chs i{margin:0}.chs span,.chs small{display:none}.chs .on span,.chs .on small{display:block;position:absolute;left:0;bottom:0;pointer-events:none;white-space:nowrap}.chs .on span{position:absolute;font-size:20px;line-height:24px}.chs .on small{left:auto;right:0;font-size:15px;line-height:24px;opacity:.9}}
+@media(max-width:374px){.reel .row{flex-wrap:nowrap;gap:8px}.reel .btn{padding:10px 11px;font-size:14px;gap:6px}.reel .btn .ar{flex:none}}
+/* device audit */
+.sr input::-webkit-search-cancel-button{display:none}
+.mm summary{display:flex;justify-content:space-between;align-items:center;gap:20px}.mm summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border:solid #e3b24a;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--ease)}.mm [open]>summary::after{transform:translateY(3px) rotate(225deg)}.mm summary::-webkit-details-marker{display:none}
+@media(min-width:600px){.mm details[open]{padding-bottom:14px}.mm details[open]::details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+@media(min-width:761px) and (max-width:1080px){.ft summary{font-size:17px;white-space:nowrap}}
+@media(min-width:560px) and (max-height:480px){.reel{min-height:380px}.reel>.w{justify-content:flex-start;padding:88px 0 0}.reel h1.tg.tg{font-size:clamp(28px,8.6vh,36px);max-width:15em}.reel .lead{font-size:16px;line-height:1.45;margin:10px 0 14px;max-width:36em}.reel .btn{padding:8px 16px;min-height:42px}.rc{bottom:10px;grid-template-columns:minmax(0,1fr) auto;gap:30px}}
+.facts>div{display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:760px){.ft .r2{margin-top:0!important;padding-top:0!important;border-top:0!important}.next .btn{justify-self:start}}
+.rise.flat .st::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,10,7,.82) 40%,rgba(13,10,7,.3))}
+@media(max-width:760px){.rise.flat .st::after{background:rgba(13,10,7,.68)}}
+@media(min-width:761px) and (max-width:1080px){.g3:has(>.art:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}

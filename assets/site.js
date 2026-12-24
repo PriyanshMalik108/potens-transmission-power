@@ -46,3 +46,6 @@ $$('.sec').forEach(s=>{const im=$$('.vw img',s);$$('li a',s).forEach((a,i)=>{con
   const f=$('#enq');if(f)f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const m=`To: Potens Capital Advisory\nFrom: ${d.get('name')} (${d.get('email')})\nCompany: ${d.get('company')||'not given'}\nAbout: ${d.get('topic')}\n\n${d.get('msg')}`;$('#out').hidden=false;$('#msg').value=m;$('#out').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
   $('#cp')?.addEventListener('click',async()=>{const t=$('#msg');try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='Copied'}catch{t.select()}});
 }
+
+// phone menu: opening one part closes the others
+{const d=[...document.querySelectorAll('.mm details')];d.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)d.forEach(y=>{if(y!==x)y.open=false})}))}
