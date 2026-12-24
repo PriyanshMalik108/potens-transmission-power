@@ -53,5 +53,5 @@ OBJ=[('Back growth that lasts','Choose companies that can grow for ten years, no
 ('Tell owners the truth','Say no early, explain why, and put conflicts on the table on day one.','A first answer within ten working days.'),
 ('Protect the downside','Borrow little, spread risk and never bet the company.','No holding above a quarter of net assets.')]
 VALUES=[('Patience','Most of the value in a good company arrives late. We plan to be there.'),('Judgement','Fewer decisions, made slowly, with someone arguing the other side.'),('Candour','Bad news travels first, in both directions.'),('Care','A company is made of people who didn’t choose their new owner. We remember that.')]
-PARTNERS=[('p-adishesh','Adishesh Narain','Partner','Finance, mergers and acquisitions','Brings the numbers and the structure of a transaction together: what a company is worth, how it should be financed and what has to be agreed before anyone signs.'),
-('p-shakeel','Shakeel Latif Khan','Partner','Strategy and mentoring','A founder himself, he guides the people who own and run companies, and helps them decide what to build next.')]
+PARTNERS=[('partner-adishesh','Adishesh Narain','Partner','Finance, mergers and acquisitions','Brings the numbers and the structure of a transaction together: what a company is worth, how it should be financed and what has to be agreed before anyone signs.'),
+('partner-shakeel','Shakeel Latif Khan','Partner','Strategy and mentoring','A founder himself, he guides the people who own and run companies, and helps them decide what to build next.')]
