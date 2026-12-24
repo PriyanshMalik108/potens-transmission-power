@@ -52,6 +52,7 @@ dict(k='delhi',n='Delhi and Gurugram',img='n-ncr',tz='Asia/Kolkata',ex='NSE',o=[
 dict(k='singapore',n='Singapore',img='n-sands',tz='Asia/Singapore',ex='SGX',o=[(540,720),(780,1020)],lo=103.8,la=1.3,l='South-East Asia’s financial hub, and a common base for investors in India.',w=[('Cross-border holding structures','A well-understood legal and tax environment.'),('Family offices','A growing community of long-term private investors.'),('Regional reach','A practical route into Indonesia, Vietnam and Malaysia.')]),
 dict(k='shanghai',n='Shanghai',img='n-bund',tz='Asia/Shanghai',ex='SSE',o=[(570,690),(780,900)],lo=121.5,la=31.2,l='The commercial centre of the world’s largest manufacturing economy.',w=[('Industrial benchmarks','For many products, the cost to beat is set here.'),('Supply chains','Component prices and lead times that reach Indian factories within weeks.'),('Lessons in scale','How quickly a sector can move from scarcity to surplus.')]),
 ]
+CITY.sort(key=lambda c:c['n'])  # A to Z everywhere cities are listed
 CASE=[
 dict(k='succession',n='A founder steps back',img='n-table',b='n-chairs',s='Controlling stake',l='A precision components maker, a founder aged 66 and no successor in the family.',
  f=(('Structure','Purchase of 62%, founder keeps 38%'),('Time to close','Five months'),('Founder’s role','Chairman for two years'),('New debt','None at entry')),

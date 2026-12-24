@@ -4,7 +4,7 @@ const S=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-mo
   const r=S('#reel'),L=S('.rl',r),im=[...L.querySelectorAll('img')],ch=[...r.querySelectorAll('.chs button')],rn=S('#rn'),rp=S('#rp');
   const net=/github\.io$|potens/.test(location.hostname)&&!still&&!(navigator.connection&&navigator.connection.saveData),B='https://videos.pexels.com/video-files/';let tk=0,i=-1,on=true,vis=true,tm,left=0,t0=0;
   const V=net?[0,1].map(()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');L.append(v);return v}):[];let f=0;
-  const src=k=>B+(innerWidth<900?ch[k].dataset.m:ch[k].dataset.v),put=(v,k)=>{if(v.dataset.k!==String(k)){v.dataset.k=k;v.style.transform=k===4?'scale(1.26)':'';v.src=src(k);v.load()}};
+  const src=k=>{const d=ch[k].dataset,u=innerWidth<900?(d.p&&innerHeight>innerWidth*1.1?d.p:d.m):d.v;return u.startsWith('film/')?u:B+u},put=(v,k)=>{if(v.dataset.k!==String(k)){v.dataset.k=k;v.style.transform=k===4?'scale(1.26)':'';v.src=src(k);v.load()}};
   const label=()=>{const d=ch[i].dataset,c=window.cityNow(d.c);rn.innerHTML=`<i class="${c.open?'o':''}"></i>${c.t}, ${c.s}`};
   const arm=ms=>{clearTimeout(tm);left=ms;t0=performance.now();if(on&&vis&&!still)tm=setTimeout(()=>go((i+1)%ch.length),ms)};
   const go=k=>{const me=++tk;i=k;const T=+ch[k].dataset.t*1000;im.forEach((x,j)=>{x.classList.toggle('on',j===k);if(j===k||j===(k+1)%im.length)x.loading='eager'});ch.forEach((x,j)=>{x.classList.remove('on');x.setAttribute('aria-pressed',j===k)});void ch[k].offsetWidth;ch[k].style.setProperty('--t',T+'ms');ch[k].classList.add('on');label();
