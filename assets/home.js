@@ -2,16 +2,16 @@
 const S=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 { // night reel: two film layers cross-fade over still pictures; the bars run on the compositor
   const r=S('#reel'),L=S('.rl',r),im=[...L.querySelectorAll('img')],ch=[...r.querySelectorAll('.chs button')],rn=S('#rn'),rp=S('#rp');
-  const net=/github\.io$|potens/.test(location.hostname)&&!still&&!(navigator.connection&&navigator.connection.saveData),B='https://videos.pexels.com/video-files/';let i=-1,on=true,vis=true,tm,left=0,t0=0;
+  const net=/github\.io$|potens/.test(location.hostname)&&!still&&!(navigator.connection&&navigator.connection.saveData),B='https://videos.pexels.com/video-files/';let tk=0,i=-1,on=true,vis=true,tm,left=0,t0=0;
   const V=net?[0,1].map(()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');L.append(v);return v}):[];let f=0;
   const src=k=>B+(innerWidth<900?ch[k].dataset.m:ch[k].dataset.v),put=(v,k)=>{if(v.dataset.k!==String(k)){v.dataset.k=k;v.src=src(k);v.load()}};
   const label=()=>{const d=ch[i].dataset,c=window.cityNow(d.c);rn.innerHTML=`<i class="${c.open?'o':''}"></i>${c.t}, ${c.s}`};
   const arm=ms=>{clearTimeout(tm);left=ms;t0=performance.now();if(on&&vis&&!still)tm=setTimeout(()=>go((i+1)%ch.length),ms)};
-  const go=k=>{i=k;const T=+ch[k].dataset.t*1000;im.forEach((x,j)=>{x.classList.toggle('on',j===k);if(j===k||j===(k+1)%im.length)x.loading='eager'});ch.forEach((x,j)=>{x.classList.remove('on');x.setAttribute('aria-pressed',j===k)});void ch[k].offsetWidth;ch[k].style.setProperty('--t',T+'ms');ch[k].classList.add('on');label();
-    if(net){const v=V[f^=1],o=V[f^1];put(v,k);const show=()=>{if(i!==k)return;v.classList.add('on');o.classList.remove('on');setTimeout(()=>{if(i===k){o.pause();put(o,(k+1)%ch.length)}},1200)};try{v.currentTime=0}catch{}const p=v.play();v.style.zIndex=1;o.style.zIndex=0;o.classList.remove('on');p&&p.then(show).catch(()=>{})}
+  const go=k=>{const me=++tk;i=k;const T=+ch[k].dataset.t*1000;im.forEach((x,j)=>{x.classList.toggle('on',j===k);if(j===k||j===(k+1)%im.length)x.loading='eager'});ch.forEach((x,j)=>{x.classList.remove('on');x.setAttribute('aria-pressed',j===k)});void ch[k].offsetWidth;ch[k].style.setProperty('--t',T+'ms');ch[k].classList.add('on');label();
+    if(net){const v=V[f^=1],o=V[f^1];put(v,k);const show=()=>{if(tk!==me)return;v.classList.add('on');o.classList.remove('on');setTimeout(()=>{if(tk===me){o.pause();put(o,(k+1)%ch.length)}},1200)};try{v.currentTime=0}catch{}const p=v.play();v.style.zIndex=1;o.style.zIndex=0;o.classList.remove('on');p&&p.then(show).catch(()=>{})}
     arm(T)};
   const hold=()=>{const run=on&&vis;r.classList.toggle('paused',!run);if(run){net&&V[f].play().catch(()=>{});arm(Math.max(400,left))}else{clearTimeout(tm);left-=performance.now()-t0;net&&V[f].pause()}};
-  ch.forEach((b,k)=>b.addEventListener('click',()=>go(k)));rp.addEventListener('click',()=>{on=!on;rp.setAttribute('aria-label',on?'Pause film':'Play film');S('path',rp).setAttribute('d',on?'M9 6v12M15 6v12':'M8 5l11 7-11 7z');hold()});
+  ch.forEach((b,k)=>b.addEventListener('click',()=>{if(k!==i)go(k)}));rp.addEventListener('click',()=>{on=!on;rp.setAttribute('aria-label',on?'Pause film':'Play film');S('path',rp).setAttribute('d',on?'M9 6v12M15 6v12':'M8 5l11 7-11 7z');hold()});
   new IntersectionObserver(e=>{const n=e[0].isIntersecting;if(n!==vis){vis=n;hold()}},{threshold:.05}).observe(r);document.addEventListener('visibilitychange',()=>{const n=!document.hidden;if(n!==vis){vis=n;hold()}});setInterval(()=>i>=0&&label(),15000);go(0)}
 { // the pillars: real film, played forward to each step
   const s=S('.rise'),v=S('video',s),tx=[...s.querySelectorAll('.tx>div')],li=[...s.querySelectorAll('ol li')],stop=[.265,.525,.755,1];let k=-1,q=false;
