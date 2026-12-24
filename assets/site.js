@@ -11,7 +11,7 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
   $$('[data-m]').forEach(b=>{b.addEventListener('click',()=>open(b.getAttribute('aria-expanded')==='true'?null:b.dataset.m));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(tm);tm=setTimeout(()=>open(b.dataset.m),110)}})});
   t.addEventListener('pointerleave',()=>{clearTimeout(tm);tm=setTimeout(()=>open(null),200)});t.addEventListener('pointerenter',()=>clearTimeout(tm));
   addEventListener('keydown',e=>{if(e.key==='Escape')open(null)});$('main').addEventListener('pointerdown',()=>open(null));
-  const mm=$('.mm');$('.bg').addEventListener('click',()=>mm.showModal());$('.x',mm).addEventListener('click',()=>mm.close());
+  const mm=$('.mm');$('.bg').addEventListener('click',()=>{mm.showModal();mm.querySelector('.x').focus()});$('.x',mm).addEventListener('click',()=>mm.close());
 }
 { // search
   const d=$('.sr'),i=$('input',d),u=$('ul',d);let L=null,k=0;
@@ -25,7 +25,7 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
 { // pictures open once; films play only in view
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8%'});$$('.rv').forEach(e=>io.observe(e));
   const remote=/github\.io$|potens/.test(location.hostname)&&!(navigator.connection&&navigator.connection.saveData);
-  const vo=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;let v=$('video',s);if(e.isIntersecting){if(!v){const src=s.dataset.v||(remote&&s.dataset.r?'https://videos.pexels.com/video-files/'+(innerWidth<800?s.dataset.r.replace('1920_1080','1280_720'):s.dataset.r):'');if(!src)return;v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());v.src=src;s.append(v)}v.play().catch(()=>{})}else if(v)v.pause()}),{rootMargin:'120px'});
+  const vo=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;let v=$('video',s);if(e.isIntersecting){if(!v){const src=s.dataset.v||(remote&&s.dataset.r?'https://videos.pexels.com/video-files/'+(innerWidth<800?{'41171451/17632444_1920_1080_60fps.mp4':'41171451/17632443_1280_720_60fps.mp4'}[s.dataset.r]||s.dataset.r.replace('1920_1080','1280_720'):s.dataset.r):'');if(!src)return;v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());v.src=src;s.append(v)}v.play().catch(()=>{})}else if(v)v.pause()}),{rootMargin:'120px'});
   if(!calm)$$('[data-v],[data-r]').forEach(e=>vo.observe(e));
 }
 if(matchMedia('(hover:hover)').matches){ // light follows the pointer on gold
