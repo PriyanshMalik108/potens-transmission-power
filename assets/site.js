@@ -17,7 +17,7 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
   const d=$('.sr'),i=$('input',d),u=$('ul',d);let L=null,k=0;
   const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const draw=()=>{const q=i.value.toLowerCase().trim().split(/\s+/);const r=(L||[]).map(x=>({x,s:q.every(w=>(x.t+' '+x.d+' '+x.k).toLowerCase().includes(w))?(x.t.toLowerCase().includes(q[0])?2:1):0})).filter(o=>o.s).sort((a,b)=>b.s-a.s).slice(0,9);k=0;u.innerHTML=r.map((o,n)=>`<li><a href="${o.x.u}"${n?'':' class=on'}><b>${esc(o.x.t)}</b>${esc(o.x.d)}</a></li>`).join('')||'<p>No page matches that. Try “holdings”, “raise” or “contact”.</p>'};
-  const open=async()=>{d.showModal();i.select();if(!L)L=await fetch('assets/search.json').then(r=>r.json()).catch(()=>[]);draw()};
+  const open=async()=>{d.showModal();i.select();if(!L)L=await fetch('assets/search.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]);draw()};
   $$('[data-search]').forEach(b=>b.addEventListener('click',()=>{$('.mm').close();open()}));i.addEventListener('input',draw);
   i.addEventListener('keydown',e=>{const a=$$('a',u);if(!a.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();a[k].classList.remove('on');k=(k+(e.key==='ArrowDown'?1:a.length-1))%a.length;a[k].classList.add('on');a[k].scrollIntoView({block:'nearest'})}if(e.key==='Enter'){e.preventDefault();location.href=a[k].href}});
   d.addEventListener('click',e=>{if(e.target===d)d.close()});addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
@@ -26,7 +26,7 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8%'});$$('.rv').forEach(e=>io.observe(e));
   const remote=/github\.io$|potens/.test(location.hostname)&&!(navigator.connection&&navigator.connection.saveData);
   const vo=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;let v=$('video',s);if(e.isIntersecting){if(!v){const src=s.dataset.v||(remote&&s.dataset.r?'https://videos.pexels.com/video-files/'+(innerWidth<800?{'41171451/17632444_1920_1080_60fps.mp4':'41171451/17632443_1280_720_60fps.mp4'}[s.dataset.r]||s.dataset.r.replace('1920_1080','1280_720'):s.dataset.r):'');if(!src)return;v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());v.src=src;s.append(v)}v.play().catch(()=>{})}else if(v)v.pause()}),{rootMargin:'120px'});
-  if(!calm)$$('[data-v],[data-r]').forEach(e=>vo.observe(e));
+  if(!calm)$$(':not(button)[data-v],[data-r]').forEach(e=>vo.observe(e));
 }
 if(matchMedia('(hover:hover)').matches){ // light follows the pointer on gold
   let ev=null;const f=()=>{const e=ev;ev=null;const el=e.target.closest&&e.target.closest('.foil,.ob .fr');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')};

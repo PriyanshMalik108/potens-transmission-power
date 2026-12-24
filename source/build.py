@@ -3,6 +3,16 @@ from pathlib import Path
 from data import *
 HERE=Path(__file__).resolve().parent
 OUT=Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent
+import hashlib
+_ST={}
+def stamp(h):
+    # a changed file gets a new address, so no browser mixes old scripts with new pages
+    def r(m):
+        p=m[0]
+        if p not in _ST:
+            f=OUT/p;_ST[p]=hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
+        return f'{p}?v={_ST[p]}'
+    return re.sub(r'(?:assets/[\w-]+\.(?:css|js)|film/[\w-]+\.(?:mp4|webp))(?=["\'\s])',r,h)
 MARK=json.load(open(HERE/'markpaths.json'))
 LEGAL='Potens Transmission and Power Private Limited';CIN='U31900DL2018PTC330790';ADDR='202 Modi Tower, 98 Nehru Place, New Delhi 110019'
 S='<span class="smp">Sample</span>'
@@ -184,7 +194,7 @@ if __name__=='__main__':
         if HERE.name=='src':shutil.copy(HERE/f,OUT/'assets'/f)
     def arrows(t):
         return re.sub(r'(<(a|button)\b[^>]*class="btn[^"]*"[^>]*>)([^<]+)(</\2>)',lambda m:f'{m[1]}<span>{m[3]}</span><i class="ar" aria-hidden="true">{AR}{AR}</i>{m[4]}',t)
-    for k in P:(OUT/f'{k}.html').write_text(arrows(shell(k)))
+    for k in P:(OUT/f'{k}.html').write_text(stamp(arrows(shell(k))))
     # no page-top picture used twice, none repeated inside a page
     tops={}
     for k,v in P.items():
@@ -200,4 +210,4 @@ if __name__=='__main__':
         for u in re.findall(r'(?<![\w-])(?:href|src)=["\']?([^"\'#? >]+)',t)+[x.split()[0] for s in re.findall(r'srcset="([^"]+)"',t) for x in s.split(',')]:
             if not u.startswith(('http','mailto')) and not (OUT/u).exists():bad.add(u)
         ids=set(re.findall(r'id="?([\w-]+)',t))
-    print(len(P),'pages; missing:',sorted(bad))
+    print(len(P),'pages; missing:',sorted(x for x in bad if not (OUT/x.split('?')[0]).exists()))
