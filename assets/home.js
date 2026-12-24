@@ -13,13 +13,6 @@ const S=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-mo
   const hold=()=>{const run=on&&vis;r.classList.toggle('paused',!run);if(run){net&&V[f].play().catch(()=>{});arm(Math.max(400,left))}else{clearTimeout(tm);left-=performance.now()-t0;net&&V[f].pause()}};
   ch.forEach((b,k)=>b.addEventListener('click',()=>{if(k!==i)go(k)}));rp.addEventListener('click',()=>{on=!on;rp.setAttribute('aria-label',on?'Pause film':'Play film');S('path',rp).setAttribute('d',on?'M9 6v12M15 6v12':'M8 5l11 7-11 7z');hold()});
   new IntersectionObserver(e=>{const n=e[0].isIntersecting;if(n!==vis){vis=n;hold()}},{threshold:.05}).observe(r);document.addEventListener('visibilitychange',()=>{const n=!document.hidden;if(n!==vis){vis=n;hold()}});setInterval(()=>i>=0&&label(),15000);go(0)}
-{ // the pillars: real film, played forward to each step
-  const s=S('.rise'),v=S('video',s),tx=[...s.querySelectorAll('.tx>div')],li=[...s.querySelectorAll('ol li')],stop=[.265,.525,.755,1];let k=-1,q=false;
-  const lim=()=>stop[Math.max(0,k)]*(v.duration||8)-.04,run=()=>{if(v.paused)return;if(v.currentTime>=lim()){v.pause();return}v.requestVideoFrameCallback?v.requestVideoFrameCallback(run):requestAnimationFrame(run)};
-  const play=()=>{if(k<0||!v.duration)return;if(still){v.currentTime=lim();return}const gap=lim()-v.currentTime;if(gap>.05){v.playbackRate=gap>3?2.2:gap>2.2?1.5:1;v.play().then(run).catch(()=>{v.currentTime=lim()})}};
-  v.addEventListener('loadedmetadata',play);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){v.src=v.dataset.src;v.preload='auto';v.load();o.disconnect()}},{rootMargin:'120%'}).observe(s);
-  const f=()=>{q=false;const r=s.getBoundingClientRect(),p=-r.top/(r.height-innerHeight);if(r.top>innerHeight*.5){return}const n=p<.24?0:p<.5?1:p<.75?2:3;if(n!==k){k=n;tx.forEach((t,i)=>t.classList.toggle('on',i===n));li.forEach((t,i)=>t.classList.toggle('on',i<=n));play()}};
-  addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive:true});tx[0].classList.add('on');f()}
 { // drag the sun; opens at the visitor's own time of day
   const v=S('.hero video'),r=S('#sun'),o=S('#sunt'),c=S('#sunc'),path=S('#sunp'),A=370,B=1120,L=path.getTotalLength();let hold=0,ready=false;
   const paint=m=>{const p=path.getPointAtLength(L*(m-A)/(B-A));c.setAttribute('transform',`translate(${p.x} ${p.y})`);const h=Math.floor(m/60),x=String(Math.floor(m%60)).padStart(2,'0');o.textContent=`${(h+11)%12+1}:${x} ${h<12?'am':'pm'}`;r.setAttribute('aria-valuetext',o.textContent)};

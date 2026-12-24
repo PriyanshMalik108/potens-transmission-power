@@ -20,7 +20,7 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
   const open=async()=>{d.showModal();i.select();if(!L)L=await fetch('assets/search.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]);draw()};
   $$('[data-search]').forEach(b=>b.addEventListener('click',()=>{$('.mm').close();open()}));i.addEventListener('input',draw);
   i.addEventListener('keydown',e=>{const a=$$('a',u);if(!a.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();a[k].classList.remove('on');k=(k+(e.key==='ArrowDown'?1:a.length-1))%a.length;a[k].classList.add('on');a[k].scrollIntoView({block:'nearest'})}if(e.key==='Enter'){e.preventDefault();location.href=a[k].href}});
-  d.addEventListener('click',e=>{if(e.target===d)d.close()});addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});$('.srx',d).addEventListener('click',()=>d.close());i.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();d.close()}});addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
 }
 { // pictures open once; films play only in view
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8%'});$$('.rv').forEach(e=>io.observe(e));
@@ -34,6 +34,14 @@ if(matchMedia('(hover:hover)').matches){ // light follows the pointer on gold
 }
 $$('.gwrap').forEach(g=>{const s=$('.gal',g),b=$$('.gn button',g);const st=()=>s.firstElementChild.getBoundingClientRect().width+24;b[0]&&b[0].addEventListener('click',()=>s.scrollBy({left:-st(),behavior:'smooth'}));b[1]&&b[1].addEventListener('click',()=>s.scrollBy({left:st(),behavior:'smooth'}))});
 $$('.sec').forEach(s=>{const im=$$('.vw img',s);$$('li a',s).forEach((a,i)=>{const go=()=>{if(im[i].classList.contains('on'))return;im.forEach(m=>{m.classList.toggle('was',m.classList.contains('on'));m.classList.remove('on')});im[i].classList.add('on')};a.addEventListener('pointerenter',go);a.addEventListener('focus',go)})});
+{ // who is writing: suggests a subject and what to include
+  const H={founder:['Selling a stake','Tell us what the company makes, last year’s sales and profit, and what you’d like to be doing in five years.'],family:['Selling a stake','Tell us how many shareholders there are, who runs the business and what prompted you to write now.'],company:['Advice for my company','Tell us what you’re deciding, by when, and who else is involved.'],lender:['Lending or co-investing','Tell us the size and kind of transaction you look for, and any fields you avoid.'],work:['Work at Potens','Tell us about one piece of work you’re proud of and one thing you got wrong.'],press:['Press','Tell us your publication, your question and your deadline.']},r=$('.who-r');
+  if(r){const pick=k=>{if(!H[k])return;$$('[data-w]',r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===k));$('#hint').textContent=H[k][1];$('#f4').value=H[k][0]};r.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)pick(b.dataset.w)});pick(new URLSearchParams(location.search).get('about'))}
+}
+{ // footer: folded on phones
+  const q=matchMedia('(max-width:760px)'),f=()=>$$('.ft details').forEach(d=>d.open=!q.matches);f();q.addEventListener('change',f);
+  const u=$('.up2');u&&u.addEventListener('click',()=>scrollTo({top:0,behavior:calm?'auto':'smooth'}));
+}
 { // enquiry: writes the message, never pretends to send it
   const f=$('#enq');if(f)f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const m=`To: Potens Capital Advisory\nFrom: ${d.get('name')} (${d.get('email')})\nCompany: ${d.get('company')||'not given'}\nAbout: ${d.get('topic')}\n\n${d.get('msg')}`;$('#out').hidden=false;$('#msg').value=m;$('#out').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
   $('#cp')?.addEventListener('click',async()=>{const t=$('#msg');try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='Copied'}catch{t.select()}});
