@@ -1,6 +1,6 @@
 # Potens Capital Advisory website (preview)
 
-Holding company and capital advisory website for Potens. 101 pages.
+Holding company and capital advisory website for Potens. 103 pages.
 
 - Pages are built by `python3 source/build.py`. Text lives in `source/build.py`, `more.py`, `more3.py`, `data.py`, `data2.py` and `data3.py`.
 - The four PDFs in `docs/` are built by `source/docs.py`.
