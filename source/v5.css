@@ -1,0 +1,5 @@
+/* speed: shorter pins, quicker reveals, a one-second opening */
+.intro{animation:io .3s 2.2s linear forwards}.intro.r{animation:io2 .28s 1.15s linear forwards}.intro.go,.intro.r.go{animation:io3 .2s linear forwards}@keyframes io2{to{opacity:0;visibility:hidden}}@keyframes io3{to{opacity:0;visibility:hidden}}
+.intro .c{animation-duration:.4s}.intro .c2{animation-delay:.07s}.intro .c3{animation-delay:.14s}.intro .b{animation:fi .3s .28s forwards}.intro .nm{animation-duration:.42s;animation-delay:.34s}.intro .cp{animation-duration:.38s;animation-delay:.5s}.intro .ru{animation-duration:.3s;animation-delay:.6s}
+.js .pic.rv img{transform:none;transition:opacity .3s linear}
+.rise{height:210vh}@media(max-width:760px){.rise{height:190vh}}

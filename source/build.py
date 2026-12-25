@@ -213,7 +213,7 @@ def shell(k):
 <script src="assets/site.js" defer></script>{''.join(f'<script src="assets/{j}" defer></script>' for j in js)}<script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"[download],[target],[href*='.pdf']"}}}}]}},"eagerness":"moderate"}}]}}</script></body></html>'''
 if __name__=='__main__':
     (OUT/'assets').mkdir(parents=True,exist_ok=True)
-    for f in('site.css','parts.css','v2.css','v3.css','v4.css','site.js','intro.js','scroll.js','group.js','learn.js','read.js','home.js','eco.js','lab.js','pages.js','world.js','deck.js','board.js','capital.js','ready.js','small.js','risk.js','value.js','dots.json'):
+    for f in('site.js','intro.js','scroll.js','group.js','learn.js','read.js','home.js','eco.js','lab.js','pages.js','world.js','deck.js','board.js','capital.js','ready.js','small.js','risk.js','value.js','dots.json'):
         if HERE.name=='src':shutil.copy(HERE/f,OUT/'assets'/f)
     def cells(t):
         def one(m):
