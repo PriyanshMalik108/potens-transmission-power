@@ -43,7 +43,7 @@ $$('.sec').forEach(s=>{const im=$$('.vw img',s);$$('li a',s).forEach((a,i)=>{con
   const u=$('.up2');u&&u.addEventListener('click',()=>scrollTo({top:0,behavior:calm?'auto':'smooth'}));
 }
 { // enquiry: writes the message, never pretends to send it
-  const f=$('#enq');if(f)f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const m=`To: Potens Capital Advisory\nFrom: ${d.get('name')} (${d.get('email')})\nCompany: ${d.get('company')||'not given'}\nAbout: ${d.get('topic')}\n\n${d.get('msg')}`;$('#out').hidden=false;$('#msg').value=m;$('#out').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
+  const f=$('#enq');if(f)f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const m=`To: Potens Transmission and Power Pvt Ltd\nFrom: ${d.get('name')} (${d.get('email')})\nCompany: ${d.get('company')||'not given'}\nAbout: ${d.get('topic')}\n\n${d.get('msg')}`;$('#out').hidden=false;$('#msg').value=m;$('#out').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
   $('#cp')?.addEventListener('click',async()=>{const t=$('#msg');try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='Copied'}catch{t.select()}});
 }
 

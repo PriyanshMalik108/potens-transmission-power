@@ -3,3 +3,20 @@
 .intro .c{animation-duration:.4s}.intro .c2{animation-delay:.07s}.intro .c3{animation-delay:.14s}.intro .b{animation:fi .3s .28s forwards}.intro .nm{animation-duration:.42s;animation-delay:.34s}.intro .cp{animation-duration:.38s;animation-delay:.5s}.intro .ru{animation-duration:.3s;animation-delay:.6s}
 .js .pic.rv img{transform:none;transition:opacity .3s linear}
 .rise{height:210vh}@media(max-width:760px){.rise{height:190vh}}
+/* company name logo, three leaders, six places */
+.lg{width:246px}@media(max-width:760px){.lg{width:178px}}@media(max-width:350px){.lg{width:158px}}
+.pp2{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,44px)}.pp2 .ro{font-size:17px;line-height:1.4}
+@media(min-width:1100px){.pp2 figure{display:block}.pp2 .fr{max-width:380px}.pp2 figcaption{padding:24px 0 0;max-width:380px}}
+@media(max-width:760px){.pp2{grid-template-columns:minmax(0,1fr)}}
+.rcl{grid-column:1/-1;margin:0 0 -22px;font-size:16px;color:#f0cd7c}
+.chs{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(min-width:1181px){.chs span{white-space:normal;font-size:18px;line-height:1.2;min-height:2.4em;text-wrap:balance}.chs small{line-height:1.35;min-height:2.7em}.now{white-space:nowrap}}
+@media(max-width:1180px){.rcl{margin:0 0 -14px;font-size:15px}.chs{padding-bottom:50px}.chs .on span{bottom:24px}.chs .on small{left:0;right:auto;bottom:0}}
+@media(max-width:760px){.reel>.w{padding-bottom:218px}}
+.intro .cp{animation-delay:.46s}.intro .ru{transform-origin:50% 50%;animation-delay:.62s}.intro .br,.intro .bn{opacity:0;fill:#fff;animation:fi .34s .7s forwards}.intro .bn{fill:#e3b24a;animation-delay:.82s}.intro.r{animation-delay:1.55s}
+@media(min-width:560px) and (max-height:480px){.rcl{display:none}}
+@media(min-width:1181px) and (max-height:860px){.reel h1{font-size:clamp(44px,4.9vw,72px)}.reel .lead{margin-top:14px}}
+@media(min-width:1181px){.chs small{font-size:14px;min-height:0;white-space:nowrap}}
+@media(min-width:1181px) and (max-width:1420px){.chs small{font-size:12.5px;letter-spacing:0}.chs span{font-size:16.5px}}
+.intro svg{width:min(560px,86vw);max-height:78vh;height:auto}
+@media(min-width:1181px) and (max-width:1330px){.chs small{white-space:normal;min-height:2.6em;line-height:1.3}}@media(min-width:1331px) and (max-width:1420px){.chs small{font-size:12px}}

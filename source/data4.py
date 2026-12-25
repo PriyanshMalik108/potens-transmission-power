@@ -53,5 +53,6 @@ OBJ=[('Back growth that lasts','Choose companies that can grow for ten years, no
 ('Tell owners the truth','Say no early, explain why, and put conflicts on the table on day one.','A first answer within ten working days.'),
 ('Protect the downside','Borrow little, spread risk and never bet the company.','No holding above a quarter of net assets.')]
 VALUES=[('Patience','Most of the value in a good company arrives late. We plan to be there.'),('Judgement','Fewer decisions, made slowly, with someone arguing the other side.'),('Candour','Bad news travels first, in both directions.'),('Care','A company is made of people who didn’t choose their new owner. We remember that.')]
-PARTNERS=[('founder-adishesh','Adishesh Narain','Partner','Finance, mergers and acquisitions','Brings the numbers and the structure of a transaction together: what a company is worth, how it should be financed and what has to be agreed before anyone signs.'),
-('founder-shakeel','Shakeel Latif Khan','Partner','Strategy and mentoring','A founder himself, he guides the people who own and run companies, and helps them decide what to build next.')]
+PARTNERS=[('founder-anirudh','Anirudh Narain','Founder & Managing Director'.replace('&','&amp;'),'','Founded the company and leads it as managing director.'),
+('founder-adishesh','Adishesh Narain','Co-Founder &amp; Principal Shareholder','','Brings the numbers and the structure of a transaction together: what a company is worth, how it should be financed and what has to be agreed before anyone signs.'),
+('founder-shakeel','Shakeel Latif Khan','Principal Shareholder','','A founder himself, he guides the people who own and run companies, and helps them decide what to build next.')]
