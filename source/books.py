@@ -1,5 +1,5 @@
 # The brochure (short) and the company profile (full), both set from the website's own text. Usage: python3 books.py ../site
-import re,sys,html
+import re,sys,html;sys.path.insert(0,__file__.rsplit('/',1)[0] if '/' in __file__ else '.')
 from pathlib import Path
 from data import *;from data2 import *;from data3 import *
 from data4 import *
@@ -56,9 +56,9 @@ contact=tb([('Company','Potens Transmission and Power Private Limited'),('Brand'
 PL=lambda cs:'<div class="g g2" style="gap:5mm 14mm">'+''.join(f'<div class="k" style="padding-top:2.4mm"><h3 style="font-size:14pt;margin-bottom:.8mm">{c["n"]}</h3><p class="sm">{c["l"]}</p></div>' for c in cs)+'</div>'
 # ---------- brochure, 16 pages
 b=Book('Brochure')
-b.cover(TAGH,'An investment company in New Delhi. We invest in good companies, keep them for many years, and offer six services to owners.',im('c-dubai'),'Brochure')
+b.cover(TAGH,'An investment company in New Delhi. We invest in good companies, keep them for many years, and offer six services to owners.',im('n-tower'),'Brochure')
 b.pg('We don’t trade companies. We keep them.',f'<p class="big">We look for good companies with years of growth ahead of them, buy a real stake with our own money, and stay.</p><p>Most investors begin by asking when they can leave. We ask whether we’d be glad to own the same company in twenty years. The rest of our work, in six services, grew from the same habit.</p>'+'<div class="g g3">'+''.join(f'<div class="k"><p style="font:400 34pt/1 M;color:inherit">{x}</p><p class="sm" style="margin-top:2mm">{y}</p></div>' for x,y in(('2018','Registered in New Delhi'),('7','Lines of work, investing first'),('8','Fields we know')))+'</div>',im=F+'/dark.webp',pos='82% 50%')
-b.pg('Why we’re here',sec('Our vision',f'<p class="xl">{VISION}</p>')+sec('Our mission',f'<p class="big">{MISSION}</p>'),c='iv l',im=im('n-tower'))
+b.pg('Why we’re here',sec('Our vision',f'<p class="xl">{VISION}</p>')+sec('Our mission',f'<p class="big">{MISSION}</p>'),c='iv l',im=im('c-dubai'),pos='74% 50%')
 b.pg('Six objectives',G(3,OBJ,'gap:14mm 12mm'),'What we hold ourselves to, in our own companies and in our advice.',c='dk lgx')
 b.pg('Seven lines of work',ti(4,[(im(w[0]),w[1],w[2]) for w in WORKS]+[(f'{O}/arch.webp','One habit','The rest of our work grew from owning things for a long time.')]),'One leads: we invest. Six services stand beside it.',top=True)
 b.pg('Three pillars',''.join(k(*x) for x in PIL),'Our mark shows them in order of height. The tallest takes longest.',c='iv',im=im('c-delaware'),pos='74% 50%')
@@ -133,14 +133,14 @@ import cv2,tempfile;TD=Path(tempfile.mkdtemp());done={}
 def jpg(h):
     def r(m):
         if m[1] not in done:
-            p=Path(m[1].replace('file://',''));o=TD/f'{p.stem}{len(done)}.jpg';i=cv2.imread(str(p));w=min(i.shape[1],1400 if i.shape[1]>i.shape[0] else 860);cv2.imwrite(str(o),cv2.resize(i,(w,round(i.shape[0]*w/i.shape[1])),interpolation=cv2.INTER_AREA),[1,80]);done[m[1]]=o.as_uri()
+            p=Path(m[1].replace('file://',''));o=TD/f'{p.stem}{len(done)}.jpg';i=cv2.imread(str(p));w=min(i.shape[1],2000 if i.shape[1]>i.shape[0] else 860);cv2.imwrite(str(o),cv2.resize(i,(w,round(i.shape[0]*w/i.shape[1])),interpolation=cv2.INTER_AREA),[1,80]);done[m[1]]=o.as_uri()
         return f'src="{done[m[1]]}"'
     return re.sub(r'src="(file://[^"]+\.webp)"',r,h)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     B=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']);g=B.new_page()
     for f,k_ in(('potens-brochure',b),('potens-profile',c)):
-        t=OUT/f'docs/_{f}.html';t.write_text(jpg(k_.html()));g.goto(t.as_uri());g.evaluate('document.fonts.ready');g.wait_for_timeout(900)
+        t=OUT/f'docs/_{f}.html';t.write_text(jpg(k_.html()));g.goto(t.as_uri());g.evaluate('document.fonts.ready');g.wait_for_timeout(900);import bake;print('baked',g.evaluate(bake.JS,bake.BOOK));g.wait_for_timeout(400)
         bad=g.evaluate("[...document.querySelectorAll('.p:not(.cv)')].map(p=>{const f=p.querySelector('.f').getBoundingClientRect(),q=p.getBoundingClientRect();let m=0,x=0;p.querySelectorAll('h2,h3,p,td,th,li,a,.ti').forEach(e=>{const r=e.getBoundingClientRect();m=Math.max(m,r.bottom);x=Math.max(x,r.right)});return [p.id,Math.round(f.top-m),Math.round((p.classList.contains('r')?q.right-374:q.right)-x)]}).filter(a=>a[1]<8||a[2]<20)")
         print(f,len(k_.P),'tight:',bad);g.pdf(path=str(OUT/f'docs/{f}.pdf'),print_background=True,prefer_css_page_size=True,tagged=True,outline=True);t.unlink()
     B.close()

@@ -16,7 +16,7 @@ def stamp(h):
         if p not in _ST:
             f=OUT/p;_ST[p]=hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
         return f'{p}?v={_ST[p]}'
-    return re.sub(r'(?:assets/[\w-]+\.(?:css|js)|film/[\w-]+\.(?:mp4|webp))(?=["\'\s])',r,h)
+    return re.sub(r'(?:assets/[\w-]+\.(?:css|js)|film/[\w-]+\.(?:mp4|webp)|docs/[\w-]+\.pdf)(?=["\'\s])',r,h)
 MARK=json.load(open(HERE/'markpaths.json'))
 LEGAL='Potens Transmission and Power Private Limited';CIN='U31900DL2018PTC330790';ADDR='202 Modi Tower, 98 Nehru Place, New Delhi 110019'
 S='<span class="smp">Sample</span>'

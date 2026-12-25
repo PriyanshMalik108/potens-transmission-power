@@ -39,7 +39,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']);g=b.new_page()
     for f,t,h in(('first-information-list','What to send first',info),('listing-checklist','Ready to list? A checklist',lst),('term-sheet-guide','Read a term sheet',tsh)):
-        T=OUT/f'docs/_{f}.html';T.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>{t}</title><style>{CSS}</style>{jpg(h)}');g.goto(T.as_uri());g.evaluate('document.fonts.ready');g.wait_for_timeout(500)
+        T=OUT/f'docs/_{f}.html';T.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>{t}</title><style>{CSS}</style>{jpg(h)}');g.goto(T.as_uri());g.evaluate('document.fonts.ready');g.wait_for_timeout(500);import bake;g.evaluate(bake.JS,bake.PAPER);g.wait_for_timeout(300)
         print(f,g.evaluate("[...document.querySelectorAll('.p:not(.cv)')].map(p=>{const f=p.querySelector('.f').getBoundingClientRect().top;let m=0;[...p.children].forEach(c=>{if(!c.classList.contains('f'))m=Math.max(m,c.getBoundingClientRect().bottom)});return Math.round(f-m)})"))
         g.pdf(path=str(OUT/f'docs/{f}.pdf'),print_background=True,prefer_css_page_size=True,tagged=True);T.unlink()
     b.close()
