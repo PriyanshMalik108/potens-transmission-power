@@ -24,9 +24,9 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
 }
 { // pictures open once; films play only in view
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8%'});$$('.rv').forEach(e=>io.observe(e));
-  const remote=/github\.io$|potens/.test(location.hostname)&&!(navigator.connection&&navigator.connection.saveData);
-  const vo=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;let v=$('video',s);if(e.isIntersecting){if(!v){const src=s.dataset.v||(remote&&s.dataset.r?'https://videos.pexels.com/video-files/'+(innerWidth<800?{'41171451/17632444_1920_1080_60fps.mp4':'41171451/17632443_1280_720_60fps.mp4'}[s.dataset.r]||s.dataset.r.replace('1920_1080','1280_720'):s.dataset.r):'');if(!src)return;v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());v.src=src;s.append(v)}v.play().catch(()=>{})}else if(v)v.pause()}),{rootMargin:'120px'});
-  if(!calm)$$(':not(button)[data-v],[data-r]').forEach(e=>vo.observe(e));
+  const cn=navigator.connection||{},ok=!cn.saveData&&!/2g|3g/.test(cn.effectiveType||'')&&!(cn.downlink&&cn.downlink<.6)&&(navigator.deviceMemory||4)>2;
+  const vo=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;let v=$('video',s);if(e.isIntersecting){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.addEventListener('error',()=>v.remove());v.addEventListener('canplaythrough',()=>{v.play().then(()=>v.classList.add('on')).catch(()=>{})},{once:true});v.src=innerWidth<900&&innerHeight>innerWidth?s.dataset.v.replace(/\.mp4.*/,'-m.mp4'):s.dataset.v;s.append(v)}else if(v.classList.contains('on'))v.play().catch(()=>{})}else if(v)v.pause()}));
+  if(!calm&&ok){const go=()=>$$(':not(button)[data-v]').forEach(e=>vo.observe(e));document.readyState==='complete'?go():addEventListener('load',go,{once:true})}
 }
 if(matchMedia('(hover:hover)').matches){ // light follows the pointer on gold
   let ev=null;const f=()=>{const e=ev;ev=null;const el=e.target.closest&&e.target.closest('.foil,.ob .fr');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')};
@@ -49,3 +49,6 @@ $$('.sec').forEach(s=>{const im=$$('.vw img',s);$$('li a',s).forEach((a,i)=>{con
 
 // phone menu: opening one part closes the others
 {const d=[...document.querySelectorAll('.mm details')];d.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)d.forEach(y=>{if(y!==x)y.open=false})}))}
+
+// the next page is fetched the moment a finger or pointer reaches its link (browsers without speculation rules)
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))){const seen=new Set,f=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.hasAttribute('download')||/\.pdf/.test(a.href))return;const u=a.href.split('#')[0];if(u===location.href.split('#')[0]||seen.has(u))return;seen.add(u);const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.append(l)};addEventListener('pointerover',f,{passive:true});addEventListener('touchstart',f,{passive:true})}
