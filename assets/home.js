@@ -6,7 +6,7 @@ const S=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-mo
   const cn=navigator.connection||{},net=!still&&!cn.saveData&&!/2g|3g/.test(cn.effectiveType||'')&&!(cn.downlink&&cn.downlink<.6)&&(navigator.deviceMemory||4)>2;let tk=0,i=-1,on=true,vis=!document.hidden,tm,nx,left=0,t0=0;
   const V=net?[0,1].map(()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;L.append(v);return v}):[];let f=0;
   const src=k=>{const d=ch[k].dataset;return innerWidth<900&&innerHeight>innerWidth?d.m:d.v},put=(v,k)=>{if(v.dataset.k!==String(k)){v.dataset.k=k;v.src=src(k);v.load()}};
-  const label=()=>{const d=ch[i].dataset;rn.innerHTML=`<i class="o"></i>${new Intl.DateTimeFormat('en-GB',{timeZone:d.tz,hour:'numeric',minute:'2-digit',hour12:true}).format()} in ${d.c}`};
+  const label=()=>{const d=ch[i].dataset,c=d.c.split('|');rn.innerHTML=d.tz.split('|').map((z,k)=>`<span><i class="o"></i>${new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'numeric',minute:'2-digit',hour12:true}).format()} in ${c[k]}</span>`).join('')};
   const arm=ms=>{clearTimeout(tm);left=ms;t0=performance.now();if(on&&vis&&!still)tm=setTimeout(()=>go((i+1)%ch.length),ms)};
   const go=k=>{const me=++tk;i=k;const T=+ch[k].dataset.t*1000;im.forEach((x,j)=>{x.classList.toggle('on',j===k);if(j===k||j===(k+1)%im.length)x.loading='eager'});ch.forEach((x,j)=>{x.classList.remove('on');x.setAttribute('aria-pressed',j===k)});void ch[k].offsetWidth;ch[k].style.setProperty('--t',T+'ms');ch[k].classList.add('on');label();
     clearTimeout(nx);if(net){const v=V[f^=1],o=V[f^1];put(v,k);v.style.zIndex=1;o.style.zIndex=0;

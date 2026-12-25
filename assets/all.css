@@ -239,3 +239,25 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:15px 18p
 @media(min-width:1181px) and (max-width:1420px){.chs small{font-size:12.5px;letter-spacing:0}.chs span{font-size:16.5px}}
 .intro svg{width:min(560px,86vw);max-height:78vh;height:auto}
 @media(min-width:1181px) and (max-width:1330px){.chs small{white-space:normal;min-height:2.6em;line-height:1.3}}@media(min-width:1331px) and (max-width:1420px){.chs small{font-size:12px}}
+.reel{background:#000}.reel::after{background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.86) 24%,rgba(0,0,0,.6) 40%,rgba(0,0,0,.2) 54%,transparent 66%),linear-gradient(180deg,rgba(0,0,0,.62),transparent 17%,transparent 60%,rgba(0,0,0,.93) 90%)}.rl img.on{animation:none}
+@media(max-width:899px) and (max-aspect-ratio:10/11){.reel::after{background:linear-gradient(180deg,rgba(0,0,0,.6),transparent 15%,transparent 30%,rgba(0,0,0,.8) 56%,#000 80%)}}
+.reel .lead{color:#fff}.chs button{opacity:.78}
+.now{align-items:center}.now #rn{display:grid;gap:3px;min-width:236px}.now #rn span{display:block}
+@media(min-width:1181px){.chs small{white-space:normal;min-height:2.6em;line-height:1.3;text-wrap:balance}.rc{gap:32px}}
+.dlr{display:inline-flex;flex-wrap:wrap;gap:2px 24px;margin:0 0 0 12px;align-items:center}.dlr a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:500 16px/1.2 var(--b);text-decoration:none;background:linear-gradient(#f0c863,#f0c863) 0 calc(50% + 14px)/100% 1px no-repeat;transition:background-size .4s var(--ease)}.dlr a:hover{background-size:0 1px}.dlr svg,.dm svg{width:18px;height:18px;flex:none;color:#f0c863;transition:transform .35s var(--ease)}.dlr a:hover svg,.dm summary:hover svg{transform:translateY(3px)}
+.dm{position:relative}.dm summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;cursor:pointer;list-style:none;font-weight:450;font-size:16px}.dm summary::-webkit-details-marker{display:none}.top.on .dm svg,body:not(.dk) .dm svg{color:var(--bronze)}.dm div{position:absolute;right:0;top:calc(100% + 10px);width:270px;background:#fff;color:var(--ink);padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.28);animation:dmo .28s var(--ease)}@keyframes dmo{from{opacity:0;transform:translateY(-8px)}}.dm div a{display:block;padding:12px 14px;text-decoration:none;border-radius:2px;transition:background .25s}.dm div a:hover{background:var(--ivory)}.dm b{display:block;font:400 20px/1.25 var(--d)}.dm small{font-size:14px;color:var(--soft)}
+@media(max-width:1420px){.dm summary span{display:none}.dm summary{width:46px;justify-content:center;padding:0}}@media(max-width:480px){.dm{display:none}}
+.mm .dlr{margin:6px 0 18px;gap:0 24px}.mm .dlr a{display:inline-flex;font:500 17px/1.2 var(--b);padding:0}
+@media(max-width:760px){.reel .row{flex-wrap:wrap!important}.reel .dlr{flex-basis:100%;margin:4px 0 0;gap:0 20px}.reel .dlr a{font-size:15px;gap:7px}}
+.gm a.u span{left:50%;top:-8px;transform:translateX(-50%)}.gm a.d span{left:50%;top:32px;transform:translateX(-50%)}
+.gt{row-gap:34px}
+.cy:nth-child(3),.cy:nth-child(4){grid-column:span 2;aspect-ratio:1}@media(max-width:760px){.cy:nth-child(n){grid-column:auto;aspect-ratio:16/11}}
+.reel::after{background:linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.89) 28%,rgba(0,0,0,.68) 43%,rgba(0,0,0,.26) 56%,transparent 68%),linear-gradient(180deg,rgba(0,0,0,.62),transparent 17%,transparent 60%,rgba(0,0,0,.94) 88%)}
+@media(max-width:899px) and (max-aspect-ratio:10/11){.reel::after{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 13%,rgba(0,0,0,.5) 25%,rgba(0,0,0,.8) 48%,#000 70%)}}
+@media(min-width:1181px){.now #rn{width:268px}}
+.top nav>.dm{display:block!important}@media(max-width:480px){.top nav>.dm{display:none!important}}
+@media(max-width:760px){.reel .row{display:grid!important;grid-template-columns:auto auto;justify-content:start}.reel .row .dlr{grid-column:1/-1}}
+@media(max-width:374px){.reel .row .dlr{display:none}.reel .btn{padding:10px 9px}}@media(max-height:480px){.reel .row .dlr{display:none}}
+@media(min-width:1181px) and (max-width:1330px){.rc{gap:18px}.chs{gap:12px}.chs span{font-size:15px}.now #rn{width:238px;min-width:0;font-size:14.5px}}
+@media(max-width:374px){.reel{min-height:700px}}
+.hh .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,7,.9),rgba(13,10,7,.5) 100px,transparent 210px);pointer-events:none}

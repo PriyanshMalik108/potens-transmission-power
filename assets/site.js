@@ -13,6 +13,9 @@ window.inr=n=>{n=Math.round(n);const c=1e7,l=1e5;return n>=c?'₹'+(n/c).toLocal
   addEventListener('keydown',e=>{if(e.key==='Escape')open(null)});$('main').addEventListener('pointerdown',()=>open(null));
   const mm=$('.mm');$('.bg').addEventListener('click',()=>{mm.showModal();mm.querySelector('.x').focus()});$('.x',mm).addEventListener('click',()=>mm.close());
 }
+{ // download menu closes when you look elsewhere
+  const d=$('.dm');d&&(document.addEventListener('pointerdown',e=>{if(!d.contains(e.target))d.open=false}),addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false}),$$('a',d).forEach(a=>a.addEventListener('click',()=>setTimeout(()=>d.open=false,60))))
+}
 { // search
   const d=$('.sr'),i=$('input',d),u=$('ul',d);let L=null,k=0;
   const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
